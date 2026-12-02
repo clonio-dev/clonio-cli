@@ -106,10 +106,14 @@ jobs:
       # Keep GD_LIBS_SLUG in sync — cache keys cannot contain commas.
       GD_LIBS: 'libjpeg,libwebp,freetype'
       GD_LIBS_SLUG: 'libjpeg-libwebp-freetype'
+      # static-php-cli (SPC) release used to compile the micro SAPI. Part of every
+      # SPC cache key, so bumping it never reuses sources/builds of another SPC version.
+      SPC_VERSION: '3.0.0'
       # Pin OpenSSL to 3.x. OpenSSL 4.0.0 removed ERR_NUM_ERRORS, which PHP 8.5's
-      # openssl extension still references — fresh downloads otherwise grab 4.x and fail to compile.
+      # openssl extension still references. SPC 3.0 selects OpenSSL 4.x by default,
+      # so without this pin fresh downloads grab 4.x.
       OPENSSL_VERSION: '3.6.2'
-      # Pin libcares to a known-good tag. SPC 2.8.4 release-metadata lookup has been
+      # Pin libcares to a known-good tag. SPC 2.x release-metadata lookup was
       # flaky for c-ares/c-ares; pinning + direct URL bypasses the GH releases API path.
       LIBCARES_VERSION: '1.34.6'
       # Pin libjpeg-turbo to 3.1.x. 3.2.0 bundles spng, whose build does not get SPC's
@@ -129,7 +133,7 @@ jobs:
 
       - name: Download SPC binary
         run: |
-          curl -fsSL "https://github.com/crazywhalecc/static-php-cli/releases/download/2.8.4/${{ matrix.spc-binary }}.tar.gz" \
+          curl -fsSL "https://github.com/crazywhalecc/static-php-cli/releases/download/${{ env.SPC_VERSION }}/${{ matrix.spc-binary }}.tar.gz" \
             -o spc.tar.gz
           tar -xzf spc.tar.gz
           chmod +x ./spc
@@ -152,7 +156,7 @@ jobs:
           path: ./downloads
           # Key by matrix.output so Linux x86_64 and Linux aarch64 don't share a cache.
           # Previously used runner.os only, which collided across the two Linux arches.
-          key: spc-downloads-${{ matrix.output }}-php${{ env.PHP_VERSION }}-openssl${{ env.OPENSSL_VERSION }}-gd${{ env.GD_LIBS_SLUG }}-mbregex-cares${{ env.LIBCARES_VERSION }}-jpeg${{ env.LIBJPEG_VERSION }}
+          key: spc${{ env.SPC_VERSION }}-downloads-${{ matrix.output }}-php${{ env.PHP_VERSION }}-openssl${{ env.OPENSSL_VERSION }}-gd${{ env.GD_LIBS_SLUG }}-mbregex-cares${{ env.LIBCARES_VERSION }}-jpeg${{ env.LIBJPEG_VERSION }}
 
       - name: Download PHP sources & extensions
         if: steps.spc-downloads-cache.outputs.cache-hit != 'true'
@@ -163,6 +167,8 @@ jobs:
             --with-php=${{ env.PHP_VERSION }} \
             --for-extensions="${{ env.EXTENSIONS }}" \
             --for-libs="${{ env.GD_LIBS }}" \
+            --without-suggests \
+            --parallel=4 \
             --custom-url="openssl:https://github.com/openssl/openssl/releases/download/openssl-${{ env.OPENSSL_VERSION }}/openssl-${{ env.OPENSSL_VERSION }}.tar.gz" \
             --custom-url="libcares:https://github.com/c-ares/c-ares/releases/download/v${{ env.LIBCARES_VERSION }}/c-ares-${{ env.LIBCARES_VERSION }}.tar.gz" \
             --custom-url="libjpeg:https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${{ env.LIBJPEG_VERSION }}/libjpeg-turbo-${{ env.LIBJPEG_VERSION }}.tar.gz"
@@ -172,11 +178,16 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: ./buildroot
-          key: spc-build-${{ matrix.output }}-php${{ env.PHP_VERSION }}-openssl${{ env.OPENSSL_VERSION }}-gd${{ env.GD_LIBS_SLUG }}-mbregex-cares${{ env.LIBCARES_VERSION }}-jpeg${{ env.LIBJPEG_VERSION }}
+          key: spc${{ env.SPC_VERSION }}-build-${{ matrix.output }}-php${{ env.PHP_VERSION }}-openssl${{ env.OPENSSL_VERSION }}-gd${{ env.GD_LIBS_SLUG }}-mbregex-cares${{ env.LIBCARES_VERSION }}-jpeg${{ env.LIBJPEG_VERSION }}
 
+      # SPC 3.0: `build --build-micro` became `build:php-micro`, `--with-libs` became
+      # `--with-packages`, and `--debug` is deprecated in favour of `-vvv`.
+      # `--no-download`: build commands now auto-download missing artifacts; the step
+      # above already fetched everything (with the pinned custom URLs), so a cached
+      # downloads/ dir is used as-is instead of resolving fresh upstream versions.
       - name: Compile PHP micro SAPI
         if: steps.spc-build-cache.outputs.cache-hit != 'true'
-        run: ./spc build --build-micro --with-libs="${{ env.GD_LIBS }}" ${{ runner.debug == '1' && '--debug' || '' }} "${{ env.EXTENSIONS }}"
+        run: ./spc build:php-micro --with-packages="${{ env.GD_LIBS }}" --no-download ${{ runner.debug == '1' && '-vvv' || '' }} "${{ env.EXTENSIONS }}"
 
       - name: Upload SPC logs on failure
         if: failure()
