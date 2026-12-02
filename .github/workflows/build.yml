@@ -36,7 +36,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer:v2
           coverage: xdebug
 
@@ -95,7 +95,7 @@ jobs:
             upload_phar: false
 
     env:
-      PHP_VERSION: '8.5'
+      PHP_VERSION: '8.6'
       # mbregex is a separate SPC extension (not part of mbstring) that provides mb_ereg*
       # and mb_regex_encoding. mPDF checks for it at runtime and fails without it.
       # Adding it here makes SPC auto-pull the onig library via its lib-depends.
@@ -106,7 +106,7 @@ jobs:
       # Keep GD_LIBS_SLUG in sync — cache keys cannot contain commas.
       GD_LIBS: 'libjpeg,libwebp,freetype'
       GD_LIBS_SLUG: 'libjpeg-libwebp-freetype'
-      # Pin OpenSSL to 3.x. OpenSSL 4.0.0 removed ERR_NUM_ERRORS, which PHP 8.5's
+      # Pin OpenSSL to 3.x. OpenSSL 4.0.0 removed ERR_NUM_ERRORS, which PHP 8.5+'s
       # openssl extension still references — fresh downloads otherwise grab 4.x and fail to compile.
       OPENSSL_VERSION: '3.6.2'
       # Pin libcares to a known-good tag. SPC 2.8.4 release-metadata lookup has been
@@ -189,7 +189,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           tools: composer:v2
 
       # Without a cache every build job downloads all dists from codeload.github.com,
@@ -585,7 +585,7 @@ jobs:
           | `clonio-linux-x86_64` | Linux — x86_64 (Intel/AMD) | nothing |
           | `clonio-linux-aarch64` | Linux — aarch64 (ARM64) | nothing |
           | `clonio-macos-aarch64` | macOS — Apple Silicon (M1/M2/M3/M4) | nothing |
-          | `clonio.phar` | Any platform | PHP 8.5 |
+          | `clonio.phar` | Any platform | PHP 8.6 |
           | `ghcr.io/clonio-dev/clonio:${{ github.ref_name }}` | linux/amd64 + linux/arm64 | Docker |
 
           ### Linux
@@ -609,7 +609,7 @@ jobs:
           clonio --version
           ```
 
-          ### PHAR (any platform with PHP 8.5)
+          ### PHAR (any platform with PHP 8.6)
 
           ```bash
           php clonio.phar --version

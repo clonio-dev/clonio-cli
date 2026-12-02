@@ -47,7 +47,7 @@ No standalone binary or PHAR is involved — the CLI runs as plain PHP using the
 
 ## PHP Version Requirement
 
-Clonio CLI requires **PHP ≥ 8.5**. Verify your PHP version:
+Clonio CLI requires **PHP ≥ 8.6**. Verify your PHP version:
 
 ```bash
 php --version
@@ -71,7 +71,7 @@ php --version
 
 ```yaml
 cloning:
-  image: php:8.5-cli
+  image: php:8.6-cli
   before_script:
     - composer install --no-interaction
   script:
@@ -92,8 +92,8 @@ Composer will pull the latest version that satisfies your version constraint. Th
 | Method | Requires PHP | Self-contained | Version source |
 |--------|-------------|----------------|----------------|
 | Standalone binary | No | Yes | VERSION file (baked in) |
-| PHAR | PHP 8.5 | Yes | VERSION file (baked in) |
-| Composer package | PHP 8.5 | No (needs `composer install`) | Composer `InstalledVersions` |
+| PHAR | PHP 8.6 | Yes | VERSION file (baked in) |
+| Composer package | PHP 8.6 | No (needs `composer install`) | Composer `InstalledVersions` |
 
 Platform-specific standalone binaries (`clonio-linux-x86_64`, etc.) are built via GitHub Actions and attached to [releases](https://github.com/clonio-dev/clonio-cli/releases/latest). They are **not** committed to git and are not available via Composer.
 
