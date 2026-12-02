@@ -11,10 +11,6 @@ jobs:
   connection-test:
     name: connection:add + connection:test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ["8.6"]
 
     services:
       mysql:
@@ -60,7 +56,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.6'
           tools: composer:v2
           extensions: pdo_mysql, pdo_pgsql, pdo_sqlite
 
@@ -117,10 +113,6 @@ jobs:
     name: connection:test (SQL Server)
     runs-on: ubuntu-latest
     continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ["8.6"]
 
     services:
       mssql:
@@ -151,7 +143,7 @@ jobs:
       - name: Setup PHP with sqlsrv extension
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.6'
           tools: composer:v2
           extensions: pdo_sqlite, sqlsrv, pdo_sqlsrv
 
