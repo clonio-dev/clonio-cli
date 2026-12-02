@@ -62,7 +62,7 @@ It will contain four files:
 | `clonio-linux-x86_64` | Linux (Intel/AMD) | nothing |
 | `clonio-linux-aarch64` | Linux (ARM64) | nothing |
 | `clonio-macos-aarch64` | macOS Apple Silicon | nothing |
-| `clonio.phar` | Any platform | PHP 8.5 |
+| `clonio.phar` | Any platform | PHP 8.6 |
 
 The version embedded in each binary matches the tag name (see below).
 

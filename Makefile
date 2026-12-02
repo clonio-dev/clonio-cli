@@ -153,7 +153,7 @@ alpha:
 	echo "Done — $$NEW pushed. CI will build a pre-release automatically."
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Docker — source-based image (php:8.5-cli-alpine + composer install). Same
+# Docker — source-based image (php:8.6-cli-alpine + composer install). Same
 # Dockerfile is consumed locally and in CI; no static-binary dependency, so the
 # image can be built before / in parallel with the binary build.
 # ──────────────────────────────────────────────────────────────────────────────

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- PHP 8.5
+- PHP 8.6
 - Composer
 
 ## Setup
@@ -98,7 +98,7 @@ Runs Rector and Pint in fix mode (modifies files in place).
 Instead of installing PHP and Composer locally, you can run everything in a
 container. The only requirement is Docker with Compose v2.
 
-The image is the `dev` stage of the `Dockerfile`: `php:8.5-cli-alpine` with the
+The image is the `dev` stage of the `Dockerfile`: `php:8.6-cli-alpine` with the
 same PHP extensions as the published Docker image, plus Composer, git and Xdebug.
 The repository is bind-mounted to `/app`, so changes on the host are visible
 immediately.

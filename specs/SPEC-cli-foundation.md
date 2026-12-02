@@ -31,7 +31,7 @@ PHP CLI tools traditionally require a PHP runtime on the target machine. By usin
 
 | Component        | Technology               | Version       |
 |------------------|--------------------------|---------------|
-| Language         | PHP                      | 8.5           |
+| Language         | PHP                      | 8.6           |
 | Framework        | Laravel Zero             | 12.x          |
 | PHAR Build       | Laravel Zero App Builder | bundled       |
 | Binary Compiler  | Static PHP CLI (SPC)     | latest stable |
@@ -78,7 +78,7 @@ composer install --no-dev
 ./clonio app:build clonio        → builds/clonio (PHAR)
     │
     ▼
-spc download --with-php=8.5      → PHP sources + extensions
+spc download --with-php=8.6      → PHP sources + extensions
     │
     ▼
 spc build --build-micro          → phpmicro.sfx (per platform)
@@ -141,11 +141,11 @@ phar, readline, session, sqlite3, tokenizer, zlib
 ### 8.3 Workflow Steps (`build.yml`, per runner)
 
 1. Checkout repository (`fetch-depth: 0` for git version resolution)
-2. Set up PHP 8.5 via `shivammathur/setup-php`
+2. Set up PHP 8.6 via `shivammathur/setup-php`
 3. Install Composer dependencies (`--no-dev`)
 4. Build PHAR via `./clonio app:build clonio --no-interaction`
 5. Download SPC binary from GitHub Releases
-6. Download PHP 8.5 sources + extensions (`spc download`)
+6. Download PHP 8.6 sources + extensions (`spc download`)
 7. Compile PHP micro SAPI (`spc build --build-micro`)
 8. Combine PHAR + phpmicro → standalone binary (`spc micro:combine`)
 9. Smoke test: `./clonio-<platform> --version`
@@ -158,8 +158,8 @@ phar, readline, session, sqlite3, tokenizer, zlib
 | Composer deps          | `{OS}-composer-{composer.lock hash}` |
 | Rector                 | `{OS}-rector-{composer.lock hash}`   |
 | PHPStan                | `{OS}-phpstan-{composer.lock hash}`  |
-| SPC downloaded sources | `spc-downloads-{OS}-php8.5-v1`       |
-| SPC build output       | `spc-build-{OS}-php8.5-v1`           |
+| SPC downloaded sources | `spc-downloads-{OS}-php8.6-v1`       |
+| SPC build output       | `spc-build-{OS}-php8.6-v1`           |
 
 > Bump the `-v1` suffix when changing the extensions list or PHP version.
 

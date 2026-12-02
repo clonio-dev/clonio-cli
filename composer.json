@@ -31,7 +31,7 @@
         }
     ],
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "fakerphp/faker": "^1.24.1",
         "illuminate/database": "^13.40",
         "illuminate/encryption": "^13.40",

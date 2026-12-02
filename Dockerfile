@@ -7,7 +7,7 @@
 # Stages:
 #   build    — installs composer + git + unzip to resolve vendor; only the /app
 #              tree (source + slimmed vendor) is carried into the runtime image.
-#   base     — php:8.5-cli-alpine + the PHP extension set; shared by dev and
+#   base     — php:8.6-cli-alpine + the PHP extension set; shared by dev and
 #              runtime so both load exactly the same extensions.
 #   dev      — local development environment (compose.yaml, `make dev-*`):
 #              base + composer, git, xdebug. Source is bind-mounted, not copied.
@@ -21,7 +21,7 @@
 #
 
 # ── Stage 1: build vendor ────────────────────────────────────────────────────
-FROM php:8.5-cli-alpine@sha256:e899a75c775804e5466dbd9c96b31f8b6c6ae2ddb053a8466223a0c32992ff8e AS build
+FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS build
 
 RUN apk add --no-cache git unzip
 
@@ -65,13 +65,13 @@ RUN set -eux; \
         -delete
 
 # ── Stage 2: base (shared by dev + runtime) ──────────────────────────────────
-FROM php:8.5-cli-alpine@sha256:e899a75c775804e5466dbd9c96b31f8b6c6ae2ddb053a8466223a0c32992ff8e AS base
+FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS base
 
 # ca-certificates — Guzzle-based audit adapters (S3, webhook, ntfy) need a CA bundle.
 # tzdata — correct timestamps in audit logs and cloning dumps when TZ is set.
 RUN apk add --no-cache ca-certificates tzdata
 
-# Bundled in php:8.5-cli-alpine: ctype, curl, fileinfo, filter, iconv, mbstring,
+# Bundled in php:8.6-cli-alpine: ctype, curl, fileinfo, filter, iconv, mbstring,
 # openssl, pdo, pdo_sqlite, phar, readline, session, sqlite3, tokenizer, zlib.
 # install-php-extensions pulls in the matching runtime libs (libpng, libpq,
 # libzip, Microsoft ODBC, etc.) and removes no-longer-needed build dependencies.
