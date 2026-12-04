@@ -1,0 +1,14 @@
+name: Dependabot auto-merge
+
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on public
+# repositories by default. Dependabot PRs get the write permissions granted below.
+on:
+  pull_request:
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: rokde/github-repository-defaults/.github/workflows/dependabot-auto-merge.yml@e443135be14603c34c0cfaa437948278eb1000ed

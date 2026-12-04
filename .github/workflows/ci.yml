@@ -1,5 +1,4 @@
 name: tests
-
 on:
   push:
     branches:
@@ -7,25 +6,20 @@ on:
   pull_request:
     branches:
       - main
-
 jobs:
   ci:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 8.5
           tools: composer:v2
           coverage: xdebug
-
       - name: Install Dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
-
       - name: Rector Cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
@@ -33,7 +27,6 @@ jobs:
           key: ${{ runner.os }}-rector-${{ hashFiles('composer.lock') }}
           restore-keys: ${{ runner.os }}-rector-
       - run: mkdir -p /tmp/rector
-
       - name: PHPStan Cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
@@ -41,10 +34,8 @@ jobs:
           key: ${{ runner.os }}-phpstan-${{ hashFiles('composer.lock') }}
           restore-keys: ${{ runner.os }}-phpstan-
       - run: mkdir -p /tmp/phpstan
-
       - name: Tests
         run: composer test
-
   # Early warning for the next PHP release. Allowed to fail and not a required
   # check, so it never blocks a merge. Runs only the Pest suite: coverage
   # drivers, PHPStan and Rector may not support the pre-release yet.
@@ -52,21 +43,23 @@ jobs:
     name: ci (PHP 8.6, experimental)
     runs-on: ubuntu-latest
     continue-on-error: true
-
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 8.6
           tools: composer:v2
           coverage: none
-
       - name: Install Dependencies
         # Some dependencies may not declare PHP 8.6 support yet.
         run: composer install --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=php+
-
       - name: Tests
         run: vendor/bin/pest --parallel
+  tests-passed:
+    if: always()
+    needs: ["ci", "ci-php86"]
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[[ "${{ !contains(needs.*.result, ''failure'') && !contains(needs.*.result, ''cancelled'') && !contains(needs.*.result, ''skipped'') }}" == "true" ]]'

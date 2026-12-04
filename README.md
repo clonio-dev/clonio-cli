@@ -1,6 +1,6 @@
 # Clonio CLI
 
-[![Tests](https://github.com/clonio-dev/clonio-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/clonio-dev/clonio-cli/actions/workflows/tests.yml)
+[![Tests](https://github.com/clonio-dev/clonio-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/clonio-dev/clonio-cli/actions/workflows/ci.yml)
 [![Connection Tests](https://github.com/clonio-dev/clonio-cli/actions/workflows/connection-test.yml/badge.svg)](https://github.com/clonio-dev/clonio-cli/actions/workflows/connection-test.yml)
 [![Cloning Run Tests](https://github.com/clonio-dev/clonio-cli/actions/workflows/cloning-run-test.yml/badge.svg)](https://github.com/clonio-dev/clonio-cli/actions/workflows/cloning-run-test.yml)
 [![Cloning Dump Tests](https://github.com/clonio-dev/clonio-cli/actions/workflows/cloning-dump-test.yml/badge.svg)](https://github.com/clonio-dev/clonio-cli/actions/workflows/cloning-dump-test.yml)
