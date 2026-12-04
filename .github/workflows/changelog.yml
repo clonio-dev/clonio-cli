@@ -8,7 +8,7 @@ jobs:
   changelog:
     permissions:
       contents: read
-    uses: rokde/github-repository-defaults/.github/workflows/changelog.yml@e443135be14603c34c0cfaa437948278eb1000ed
+    uses: rokde/github-repository-defaults/.github/workflows/changelog.yml@5e492c4d38b2818cca5f11efdbe61c630e8756cb # v1.0.0
     with:
       tag: ${{ github.event.release.tag_name }}
     secrets:
