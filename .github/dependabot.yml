@@ -1,41 +1,31 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    labels:
+      - dependencies
     cooldown:
-      default-days: 5
+      default-days: 3
     groups:
       github-actions:
         patterns:
           - '*'
-
-  - package-ecosystem: "composer"
-    directory: "/"
+  - package-ecosystem: composer
+    directories:
+      - /
     schedule:
-      interval: "weekly"
+      interval: weekly
     labels:
-      - "dependencies"
-    # illuminate/* packages release in lockstep; one PR avoids composer.lock
-    # conflicts between per-package PRs. Majors stay separate PRs.
-    groups:
-      illuminate:
-        patterns:
-          - "illuminate/*"
-        update-types:
-          - "minor"
-          - "patch"
-
-  # Bumps the sha256 digests pinned in the Dockerfile (base images, composer,
-  # php-extension-installer). Grouped so one PR refreshes all of them at once.
-  - package-ecosystem: "docker"
-    directory: "/"
+      - dependencies
+    cooldown:
+      default-days: 3
+  - package-ecosystem: docker
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
     labels:
-      - "dependencies"
-    groups:
-      docker:
-        patterns:
-          - '*'
+      - dependencies
+    cooldown:
+      default-days: 3

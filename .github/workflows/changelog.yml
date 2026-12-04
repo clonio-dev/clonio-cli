@@ -1,0 +1,15 @@
+name: Changelog
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  changelog:
+    permissions:
+      contents: read
+    uses: rokde/github-repository-defaults/.github/workflows/changelog.yml@e443135be14603c34c0cfaa437948278eb1000ed
+    with:
+      tag: ${{ github.event.release.tag_name }}
+    secrets:
+      app-private-key: ${{ secrets.DEFAULTS_APP_PRIVATE_KEY }}
