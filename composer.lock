@@ -1652,16 +1652,16 @@
         },
         {
             "name": "illuminate/encryption",
-            "version": "v13.42.0",
+            "version": "v13.45.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/encryption.git",
-                "reference": "65bbb62b03b16d57e224de9db53ebf5ace79beb8"
+                "reference": "41a7f933bfac095bd3b89634998aeb0d9ee5d816"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/encryption/zipball/65bbb62b03b16d57e224de9db53ebf5ace79beb8",
-                "reference": "65bbb62b03b16d57e224de9db53ebf5ace79beb8",
+                "url": "https://api.github.com/repos/illuminate/encryption/zipball/41a7f933bfac095bd3b89634998aeb0d9ee5d816",
+                "reference": "41a7f933bfac095bd3b89634998aeb0d9ee5d816",
                 "shasum": ""
             },
             "require": {
@@ -1699,7 +1699,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-10-20T10:26:12+00:00"
+            "time": "2026-12-01T10:30:03+00:00"
         },
         {
             "name": "illuminate/events",
