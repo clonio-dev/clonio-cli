@@ -640,20 +640,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release edit "${{ github.ref_name }}" --draft=false
 
-  # Releases created with GITHUB_TOKEN do not trigger update-changelog.yml's
-  # `release` event, so call it directly once the release is published.
+  # Releases created with GITHUB_TOKEN do not trigger changelog.yml's
+  # `release` event, so call the reusable workflow directly once the release is published.
   changelog:
     name: Update Changelog
     needs: release
     if: always() && needs.release.result == 'success'
     permissions:
-      contents: write
-      pull-requests: write
-    uses: ./.github/workflows/update-changelog.yml
+      contents: read
+    uses: rokde/github-repository-defaults/.github/workflows/changelog.yml@e443135be14603c34c0cfaa437948278eb1000ed # main
     with:
       tag: ${{ github.ref_name }}
     secrets:
-      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      app-private-key: ${{ secrets.DEFAULTS_APP_PRIVATE_KEY }}
 
   notify-packagist:
     name: Notify Packagist
