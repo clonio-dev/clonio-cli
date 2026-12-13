@@ -1894,16 +1894,16 @@
         },
         {
             "name": "illuminate/log",
-            "version": "v13.45.0",
+            "version": "v13.46.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/log.git",
-                "reference": "bba7b69e325e23b841c27dd17189c0f01f3add7d"
+                "reference": "a3057498cc61a67946d1f034523867fc8753856a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/log/zipball/bba7b69e325e23b841c27dd17189c0f01f3add7d",
-                "reference": "bba7b69e325e23b841c27dd17189c0f01f3add7d",
+                "url": "https://api.github.com/repos/illuminate/log/zipball/a3057498cc61a67946d1f034523867fc8753856a",
+                "reference": "a3057498cc61a67946d1f034523867fc8753856a",
                 "shasum": ""
             },
             "require": {
@@ -1944,7 +1944,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-10-21T11:30:00+00:00"
+            "time": "2026-12-08T15:22:30+00:00"
         },
         {
             "name": "illuminate/macroable",
