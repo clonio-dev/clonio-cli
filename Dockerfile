@@ -21,7 +21,7 @@
 #
 
 # ── Stage 1: build vendor ────────────────────────────────────────────────────
-FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS build
+FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 AS build
 
 RUN apk add --no-cache git unzip
 
@@ -65,7 +65,7 @@ RUN set -eux; \
         -delete
 
 # ── Stage 2: base (shared by dev + runtime) ──────────────────────────────────
-FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS base
+FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 AS base
 
 # ca-certificates — Guzzle-based audit adapters (S3, webhook, ntfy) need a CA bundle.
 # tzdata — correct timestamps in audit logs and cloning dumps when TZ is set.
