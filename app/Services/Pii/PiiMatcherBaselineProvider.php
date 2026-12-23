@@ -258,7 +258,7 @@ class PiiMatcherBaselineProvider
                 ),
                 $this->make(
                     'crypto_wallet', 'financial', 'Crypto Wallet Address', PiiSensitivity::High,
-                    ['/^(wallet[-_]?address|crypto[-_]?wallet|bitcoin[-_]?address|eth[-_]?address|blockchain[-_]?address)$/i'],
+                    ['/^(wallet[-_]?address|crypto[-_]?wallet|bitcoin[-_]?address|eth[-_]?address|nano[-_]?address|xno[-_]?address|blockchain[-_]?address)$/i'],
                     $this->fake('sha256'),
                     '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa',
                     enabled: false,
