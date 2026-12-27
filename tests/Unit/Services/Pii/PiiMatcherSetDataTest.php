@@ -51,6 +51,13 @@ it('matches password column to password matcher', function (): void {
     expect($result?->key)->toBe('password');
 });
 
+it('matches Nano (XNO) address columns to the disabled crypto_wallet matcher', function (string $column): void {
+    $matcherSet = (new PiiMatcherBaselineProvider)->getMatcherSet();
+
+    expect($matcherSet->match($column))->toBeNull();
+    expect($matcherSet->matchIncludingDisabled($column)?->key)->toBe('crypto_wallet');
+})->with(['nano_address', 'NanoAddress', 'xno_address', 'xno-address']);
+
 it('returns null for created_at column', function (): void {
     $provider = new PiiMatcherBaselineProvider;
     $matcherSet = $provider->getMatcherSet();
